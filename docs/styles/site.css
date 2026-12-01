@@ -1,8 +1,11 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #ffffff;
   --panel: #ffffff;
-  --text: #1f2937;
-  --border: #d1d5db;
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --border: #d1d9e0;
+  --link: #0969da;
+  --code-bg: #f6f8fa;
 }
 
 * {
@@ -13,48 +16,236 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 .site-header {
-  display: flex;
-  justify-content: center;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 0;
 }
 
 .site-logo {
   display: block;
   width: min(100%, 560px);
   height: auto;
+  margin: 0 auto;
 }
 
 .site-main {
-  padding: 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
 }
 
+/* 以前は .site-main section を枠線・背景色付きの「箱」として
+   区切っていたが、Markdown文書のようにシンプルな1本の流れにするため
+   あえて装飾を持たせず、素の段落として扱う */
 .site-main section {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
+  padding: 0;
+}
+
+.site-main h1,
+.site-main h2 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.6em 0 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-main h1 {
+  font-size: 1.8em;
+}
+
+.site-main h2 {
+  font-size: 1.4em;
+}
+
+.site-main h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  margin: 1.4em 0 0.5em;
+}
+
+.site-main p {
+  margin: 0 0 16px;
+}
+
+.site-main hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.site-main ul,
+.site-main ol {
+  padding-left: 1.8em;
+  margin: 0 0 16px;
+}
+
+.site-main code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--code-bg);
+  border-radius: 6px;
+  padding: 0.2em 0.4em;
+  font-size: 85%;
+}
+
+.site-main pre {
+  background: var(--code-bg);
+  border-radius: 6px;
+  padding: 16px;
+  overflow: auto;
+  line-height: 1.45;
+}
+
+.site-main pre code {
+  background: none;
+  padding: 0;
 }
 
 .site-main table {
   border-collapse: collapse;
   width: 100%;
-  margin: 12px 0;
+  margin: 16px 0;
 }
 
 .site-main th,
 .site-main td {
   border: 1px solid var(--border);
-  padding: 8px 12px;
+  padding: 6px 13px;
   text-align: left;
 }
 
 .site-main th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+.site-main ol.step-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step-counter;
+}
+
+.site-main ol.step-list > li {
+  position: relative;
+  padding-left: 2.4em;
+  margin-bottom: 14px;
+  counter-increment: step-counter;
+}
+
+.site-main ol.step-list > li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--link);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.story-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.story-card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: var(--bg);
+}
+
+.story-card-thumb--empty {
+  background: var(--bg);
+}
+
+.story-card-body {
+  padding: 12px 14px;
+}
+
+.story-card-title {
+  margin: 0 0 6px;
+  font-size: 15px;
   font-weight: bold;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-card-excerpt {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b7280;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-card-date {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.story-empty {
+  padding: 24px 0;
+  color: #6b7280;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .story-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
 }

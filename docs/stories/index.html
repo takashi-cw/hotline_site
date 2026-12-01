@@ -5,18 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="生成AI疲れやSNS疲れで心がすり減ったときに読みたい、「心が軽くなるショートストーリー」リンク集です。HSP気質や生きづらさ、仕事や人間関係のモヤモヤをテーマに、短編エッセイや物語でそっと自己理解とメンタルケアを整えます。" />
     <title>心が軽くなるホッとするショートストーリー - しがたかしホッとライン -</title>
-    <link rel="icon" type="image/png" href="./icons/logo_symbol_01.png" />
-    <link rel="stylesheet" href="./styles/site.css" />
+    <link rel="icon" type="image/png" href="../icons/logo_symbol_01.png" />
+    <link rel="stylesheet" href="../styles/site.css" />
   </head>
   <body>
-    <header class="site-header">
-      <img src="../images/4_stories.png" alt="stories_logo" class="site-logo" style="display:block;width:400px;height:auto;margin-left:auto;margin-right:auto;" />
-    </header>
-
     <main class="site-main">
       <section>
-        <h2>ここでは主にnote記事に公開したショートストーリを再構成しリンク集として公開しています。</h2><p>※今後掲載します。</p><p><a href="../index.html">Topへ戻る</a></p>
+        <h1>しがたかしホッとライン</h1>
+        <h2>ショートストーリー</h2>
+        <h2>ここでは主にnote記事に公開したショートストーリーを再構成し、カード形式で紹介しています。</h2>
+        <div id="story-list" class="story-grid"></div>
+        <p><a href="../index.html">Topへ戻る</a></p>
       </section>
     </main>
+
+    <script>
+      /**
+       * ストーリー記事データ
+       *
+       * 新しい記事を公開する場合は、下記の配列にオブジェクトを1件追加するだけで
+       * 自動的にカード一覧へ反映される。
+       *
+       * title     : 記事タイトル
+       * url       : 記事の公開先URL（note記事のURL）
+       * thumbnail : サムネイル画像のパス（未設定の場合は空文字 "" を指定）
+       * excerpt   : 抜粋文（2〜3行程度）
+       * date      : 公開日（"YYYY-MM-DD" 形式）
+       */
+      const stories = [
+        {
+          title: "手順より先に思い出す香り",
+          url: "./手順より先に思い出す香り/index.html",
+          thumbnail: "./手順より先に思い出す香り/ChatGPT_Image_16-9.png",
+          excerpt:
+            "鍋のふちで、醤油の香りがふわりと立つ。分量より先に思い出すのは、この匂いを待っていた台所の静けさだった。",
+          date: "2026-07-21",
+        },
+        {
+          title: "「自分の案」ではなくなったとき",
+          url: "./「自分の案」ではなくなったとき/index.html",
+          thumbnail:
+            "./「自分の案」ではなくなったとき/1_replicate-prediction-y8aa1196v1rmr0d1bn5sqp1e80.png",
+          excerpt:
+            "会議室のホワイトボードには、消しきれない線が何本も重なっていた。あの線は、手を渡るたびに、行ける場所を増やしていた。",
+          date: "2026-10-21",
+        },
+      ];
+
+      const listEl = document.getElementById("story-list");
+
+      if (stories.length === 0) {
+        listEl.innerHTML =
+          '<p class="story-empty">現在準備中です。公開され次第、こちらに順次掲載します。</p>';
+      } else {
+        stories
+          .slice()
+          .sort((a, b) => (a.date < b.date ? -1 : 1))
+          .forEach((story) => {
+            const thumbHtml = story.thumbnail
+              ? `<img src="${story.thumbnail}" alt="${story.title}" class="story-card-thumb" />`
+              : `<div class="story-card-thumb story-card-thumb--empty"></div>`;
+
+            // note記事など外部URLの場合のみ別タブで開く。サイト内ページは同じタブで遷移する。
+            const isExternal = /^https?:\/\//.test(story.url);
+            const linkAttrs = isExternal
+              ? `target="_blank" rel="noopener"`
+              : "";
+
+            listEl.insertAdjacentHTML(
+              "beforeend",
+              `
+                <a class="story-card" href="${story.url}" ${linkAttrs}>
+                  ${thumbHtml}
+                  <div class="story-card-body">
+                    <h3 class="story-card-title">${story.title}</h3>
+                    <p class="story-card-excerpt">${story.excerpt}</p>
+                    <p class="story-card-date">${story.date}</p>
+                  </div>
+                </a>
+              `
+            );
+          });
+      }
+    </script>
   </body>
 </html>
